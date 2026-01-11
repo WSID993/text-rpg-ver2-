@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>see the console</p>
+</body>
+</html>
+<script>
+    let lvl = 0;
+    let sward = 'wood sword';
+    let nd = 10;
+    let cm = 1 + (1/2);
+    let cd = nd * cm;
+    let exp = 0;
+    let maxexp = 100 * (lvl *  ((lvl*1/2) * 100));
+    let a;
+
+    console.log("Do you start a game? (y/n)");
+
+    function start() {
+        stats();
+    }
+
+    function spawn1lvlmonster() {
+        console.log("A level 1 monster has appeared!");
+        console.log("Do you want to attack it? (y/n)");
+        document.addEventListener('keydown', (e) => {
+            if (!e.key) return;
+            const k = e.key.toLowerCase();
+            if (k === 'y') {
+                attack1lvlmonster();
+            } else if (k === 'n') {
+                console.log("You ran away!");
+            }
+        });
+    }
+
+    function levelUp() {
+        lvl += 1;
+        exp = 0;
+        maxexp = 100 * (lvl *  ((lvl*1/2) * 100));
+        nd += 5;
+        cd = nd * cm;
+        console.log("Congratulations! You leveled up to level " + lvl + "!");
+    }
+
+    function attack(monster2) {
+        console.log("You attacked the monster for " + Math.floor(cd) + " damage!");
+        console.log("The monster is defeated!");
+        exp += 50;
+        console.log("You gained 50 experience points!");
+        if (exp >= maxexp) {
+            levelUp();
+            endattack(ilvlmonster);
+            return;
+        }
+        stats();
+    }
+
+    function endattack(monster) {
+        if (monster === 'ilvlmonster') {
+            console.log("Do you want to fight another level 1 monster? (y/n)");
+            document.addEventListener('keydown', (e) => {
+                if (!e.key) return;
+                const k = e.key.toLowerCase();
+                if (k === 'y') {
+                    spawn1lvlmonster();
+                } else if (k === 'n') {
+                    console.log("You chose to stop fighting.");
+                }
+            });
+        }
+    }
+
+    function stats() {
+        console.log('Level:', lvl);
+        console.log('Sword:', sward);
+        console.log('Damage:', Math.floor(cd));
+        console.log('Experience:', exp + '/' + maxexp);
+    }
+
+    // Detect 'y' keypress in the browser console/page (press 'y' while the page is focused)
+    document.addEventListener('keydown', (e) => {
+        if (!e.key) return;
+        const k = e.key.toLowerCase();
+        if (k === 'y') {
+            start();
+        } else if (k === 'n') {
+            for(let i=0; i<100; i++) {
+                console.log("��������������������������������������������������");
+            }
+        }
+    });
+</script>
